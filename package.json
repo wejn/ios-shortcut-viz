@@ -1,0 +1,24 @@
+{
+  "name": "ios-shortcut-visualizer",
+  "version": "1.0.0",
+  "description": "Zero-dependency parser, CLI generator, and embeddable Shadow-DOM Web Component for visualizing Apple iOS/macOS Shortcuts (.shortcut, .wflow, .plist, JSON).",
+  "type": "module",
+  "license": "MIT",
+  "main": "./shortcut-viewer.js",
+  "exports": {
+    ".": "./src/parser.js",
+    "./ast": "./src/ast.js",
+    "./catalog": "./src/catalog.js",
+    "./viewer": "./src/viewer.js"
+  },
+  "bin": {
+    "visualize-shortcut": "./visualize-shortcut.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/test-parser.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iOS Shortcut Visualizer — Demo &amp; Inspector</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page-bg: #eef0f4;
+      --page-fg: #141820;
+      --page-muted: #5a6270;
+      --card-bg: #ffffff;
+      --card-border: #dfe3ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page-bg: #0c0d11;
+        --page-fg: #eef0f5;
+        --page-muted: #98a2b3;
+        --card-bg: #171a21;
+        --card-border: #2a2f3a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: var(--page-bg);
+      color: var(--page-fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .hero {
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--page-muted);
+      line-height: 1.5;
+    }
+    .code-bar {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      color: var(--page-muted);
+    }
+    .code-bar strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--page-fg);
+      font-size: 12.5px;
+    }
+    pre {
+      margin: 0;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--page-fg);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>iOS Shortcut Visualizer</h1>
+      <p>Drop any signed iOS 15+ <code>.shortcut</code>, unsigned <code>.wflow</code>/<code>.plist</code>, or decoded JSON file below — or inspect the preloaded <strong>Pastebin.shortcut</strong>. Everything runs locally in your browser with zero external dependencies.</p>
+    </header>
+
+    <ios-shortcut-viewer src="./examples/Pastebin.shortcut" title="Pastebin" dropzone></ios-shortcut-viewer>
+
+    <section class="code-bar">
+      <strong>Embed on any website</strong>
+      <pre>&lt;script src="shortcut-viewer.js" defer&gt;&lt;/script&gt;
+&lt;ios-shortcut-viewer src="Pastebin.shortcut"&gt;&lt;/ios-shortcut-viewer&gt;</pre>
+    </section>
+  </main>
+
+  <script src="./shortcut-viewer.js"></script>
+</body>
+</html>

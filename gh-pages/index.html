@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iOS Shortcut Visualizer</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      max-width: 640px;
+      margin: 48px auto;
+      padding: 0 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    ul { padding-left: 1.25rem; }
+    li { margin: 0.6rem 0; }
+    small { opacity: 0.7; display: block; }
+  </style>
+</head>
+<body>
+  <h1>iOS Shortcut Visualizer</h1>
+  <p>Zero-dependency viewer and CLI for signed &amp; unsigned Apple <code>.shortcut</code> files.</p>
+  <ul>
+    <li>
+      <a href="./demo.html">Interactive Demo &amp; Dropzone</a>
+      <small>Loads <code>examples/Pastebin.shortcut</code> client-side in your browser, or drop any <code>.shortcut</code> file.</small>
+    </li>
+    <li>
+      <a href="./examples/Pastebin.html">Pastebin — Standalone HTML</a>
+      <small>Single self-contained HTML output from <code>visualize-shortcut.mjs</code>.</small>
+    </li>
+    <li>
+      <a href="./examples/Pastebin-embed.html">Pastebin — Embed Snippet</a>
+      <small>Bare <code>&lt;ios-shortcut-viewer&gt;</code> fragment referencing <code>../shortcut-viewer.js</code>.</small>
+    </li>
+  </ul>
+  <p><a href="https://github.com/wejn/ios-shortcut-viz">Source on GitHub</a></p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/examples
+          cp -r gh-pages/. _site/
+          cp demo.html shortcut-viewer.js _site/
+          cp examples/Pastebin.shortcut examples/Pastebin.html _site/examples/
+          node visualize-shortcut.mjs examples/Pastebin.shortcut \
+            --format embed \
+            --script-url ../shortcut-viewer.js \
+            -o _site/examples/Pastebin-embed.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
